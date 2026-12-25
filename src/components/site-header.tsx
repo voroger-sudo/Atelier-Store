@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const nav = [
+  { href: "/new-arrivals", label: "New arrivals" },
   { href: "/women", label: "Women" },
   { href: "/men", label: "Men" },
   { href: "/bags", label: "Bags" },

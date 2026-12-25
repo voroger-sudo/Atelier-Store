@@ -33,6 +33,17 @@ export async function getLatestProducts(limit = 24) {
   });
 }
 
+export async function getCategoryWithProducts(slug: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("categories", "products", "inventory", `category:${slug}`);
+  const row = await db.query.categories.findFirst({
+    where: eq(categories.slug, slug),
+    with: { products: { with: productWith, orderBy: asc(products.id) } },
+  });
+  return row ?? null;
+}
+
 export async function getProduct(slug: string) {
   "use cache";
   cacheLife("minutes");

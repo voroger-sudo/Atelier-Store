@@ -7,18 +7,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev          # dev server on http://localhost:3000
-npm run build
-npm run start        # serve the production build
-npm run lint         # eslint
-npm run typecheck    # next typegen && tsc --noEmit
+pnpm dev          # dev server on http://localhost:3000
+pnpm build
+pnpm start        # serve the production build
+pnpm lint         # eslint
+pnpm typecheck    # next typegen && tsc --noEmit
 
-npm run db:generate  # create SQL migrations in ./drizzle from the schema
-npm run db:migrate   # apply migrations
-npm run db:push      # push schema straight to the database, no migration files
-npm run db:studio
-npm run db:seed      # upsert sample categories, products and stock (idempotent; never overwrites existing stock)
-npm run auth:generate  # write Better Auth tables to src/db/auth-schema.ts
+pnpm db:generate  # create SQL migrations in ./drizzle from the schema
+pnpm db:migrate   # apply migrations
+pnpm db:push      # push schema straight to the database, no migration files
+pnpm db:studio
+pnpm db:seed      # upsert sample categories, products and stock (idempotent; never overwrites existing stock)
+pnpm auth:generate  # write Better Auth tables to src/db/auth-schema.ts
 ```
 
 No test runner is configured.
@@ -38,7 +38,7 @@ Auth and data form one chain:
 - `src/app/api/auth/[...all]/route.ts`: exposes the Better Auth handlers.
 - `src/lib/auth-client.ts`: the React client for Client Components.
 
-`src/db/schema.ts` is the only schema entry point for both Drizzle Kit and the auth adapter. It currently exports the catalog tables from `src/db/catalog-schema.ts` (`categories`, `products`, `inventory`; prices are integer cents, stock is a 1:1 `inventory` row). Auth has no tables yet: run `npm run auth:generate`, add `export * from "./auth-schema";` to `schema.ts`, then generate and apply a migration. Export further app tables (orders, ...) from `schema.ts` too.
+`src/db/schema.ts` is the only schema entry point for both Drizzle Kit and the auth adapter. It currently exports the catalog tables from `src/db/catalog-schema.ts` (`categories`, `products`, `inventory`; prices are integer cents, stock is a 1:1 `inventory` row). Auth has no tables yet: run `pnpm auth:generate`, add `export * from "./auth-schema";` to `schema.ts`, then generate and apply a migration. Export further app tables (orders, ...) from `schema.ts` too.
 
 Catalog reads go through `src/lib/queries/catalog.ts` (`'use cache'` + `cacheTag`: `products`, `inventory`, `categories`). Static hero/editorial content and display helpers (`formatPrice`, `getStockState`) stay in `src/lib/catalog.ts`. After changing stock or products, invalidate the matching tag.
 

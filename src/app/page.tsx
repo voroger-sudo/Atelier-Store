@@ -92,7 +92,7 @@ export default function Home() {
             <NewArrivals />
           </Suspense>
           <div className="mt-10 text-center">
-            <Link href="/women" className="btn btn-outline">Shop all new arrivals</Link>
+            <Link href="/new-arrivals" className="btn btn-outline">Shop all new arrivals</Link>
           </div>
         </div>
       </section>

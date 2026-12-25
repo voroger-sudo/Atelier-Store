@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db";
 import { categories, products } from "@/db/schema";
@@ -20,6 +20,17 @@ export async function getProducts() {
   cacheLife("minutes"); // includes stock, so keep it short
   cacheTag("products", "inventory");
   return db.query.products.findMany({ with: productWith, orderBy: asc(products.id) });
+}
+
+export async function getLatestProducts(limit = 24) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products", "inventory");
+  return db.query.products.findMany({
+    with: productWith,
+    orderBy: [desc(products.createdAt), desc(products.id)],
+    limit,
+  });
 }
 
 export async function getProduct(slug: string) {
